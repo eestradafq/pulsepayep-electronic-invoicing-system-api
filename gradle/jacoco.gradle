@@ -1,0 +1,74 @@
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+def coverageExclusionPatterns = [
+        // Application entry point
+        '**/ElectronicInvoicingSystemApiApplication.class',
+
+        // Configuration classes
+        '**/config/**',
+
+        // DTOs (Data Transfer Objects)
+        '**/dto/**',
+
+        // Domain models (if they are simple data holders)
+        '**/model/**',
+
+        // Entities (JPA)
+        '**/entity/**',
+
+        // Exceptions
+        '**/exception/**',
+
+        // Mappers (MapStruct)
+        '**/mapper/**'
+]
+
+tasks.withType(JacocoReport).configureEach {
+    reports {
+        xml.required = true
+        html.required = true
+    }
+
+    def filteredClassFiles = files(classDirectories.files.collect {
+        fileTree(dir: it, exclude: coverageExclusionPatterns)
+    })
+    classDirectories.setFrom(filteredClassFiles)
+    sourceDirectories.setFrom(files(sourceDirectories.files.collect {
+        fileTree(dir: it, exclude: coverageExclusionPatterns)
+    }))
+}
+
+tasks.withType(JacocoCoverageVerification).configureEach {
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.80
+            }
+        }
+    }
+
+    def filteredClassFiles = files(classDirectories.files.collect {
+        fileTree(dir: it, exclude: coverageExclusionPatterns)
+    })
+    classDirectories.setFrom(filteredClassFiles)
+    sourceDirectories.setFrom(files(sourceDirectories.files.collect {
+        fileTree(dir: it, exclude: coverageExclusionPatterns)
+    }))
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+
+    exclude '**/**Test'
+
+    testLogging {
+        exceptionFormat = 'full'
+        events = ["skipped", "failed"]
+    }
+
+    finalizedBy "jacoco${it.name.capitalize()}Report"
+}
+
+check.dependsOn jacocoTestCoverageVerification

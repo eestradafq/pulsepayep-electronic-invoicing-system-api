@@ -1,0 +1,34 @@
+server:
+  port: 8090
+
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=electronicinvoicingsystem_db;encrypt=true;trustServerCertificate=true;
+    username: sa
+    password: eE7hTJ1M6b8wPZFi@qGKo44Z83nZ
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServer2012Dialect
+        format_sql: true
+        default_schema: dbo
+
+app:
+  jwt:
+    secret: 8f3d12a4b6c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809
+    access-token-expiration: 30000
+    refresh-token-expiration: 604800000
+    token-type: Bearer
+    issuer: electronic-invoicing-system-api
+    audience: api
+  cors:
+    allowed-origins: http://localhost:4200
+    allow-credentials: false
+  rate-limit:
+    login:
+      max-attempts: 10
+      window-seconds: 300
