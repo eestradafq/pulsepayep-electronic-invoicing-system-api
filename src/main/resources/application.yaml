@@ -1,3 +1,86 @@
 spring:
   application:
     name: electronic-invoicing-system-api
+  profiles:
+    active: local
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non-null
+
+logging:
+  level:
+    com.pulsepayep.electronicinvoicingsystem: INFO
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+exceptions:
+  errors:
+    UnknownException:
+      code: PPY_API_UNKNOWN_ERROR
+      message: Unknown error
+      recommendation: Try again later
+    AccountCredentialsExpiredException:
+      code: PPY_AUTH_ERROR_001
+      message: Account credentials have expired
+      recommendation: Please login again
+    AccountExpiredException:
+      code: PPY_AUTH_ERROR_002
+      message: Account has expired
+      recommendation: Contact support for assistance
+    AccountInactiveException:
+      code: PPY_AUTH_ERROR_003
+      message: Account is inactive
+      recommendation: Please activate your account or contact support
+    AccountLockedException:
+      code: PPY_AUTH_ERROR_004
+      message: Account is locked
+      recommendation: Contact support to unlock your account
+    EmailAlreadyExistException:
+      code: PPY_AUTH_ERROR_005
+      message: Email already exists
+      recommendation: Try to register with a different email
+    InvalidOrRevokedRefreshTokenException:
+      code: PPY_AUTH_ERROR_006
+      message: Invalid or revoked refresh token
+      recommendation: Please login again
+    InvalidUsernameOrPasswordException:
+      code: PPY_AUTH_ERROR_007
+      message: Invalid username or password
+      recommendation: Check your credentials and try again
+    PasswordAndConfirmNotMatchException:
+      code: PPY_AUTH_ERROR_008
+      message: Password and confirmation password do not match
+      recommendation: Make sure passwords match
+    RefreshTokenExpiredException:
+      code: PPY_AUTH_ERROR_009
+      message: Refresh token has expired
+      recommendation: Please login again
+    UsernameAlreadyExistException:
+      code: PPY_AUTH_ERROR_010
+      message: Username already exists
+      recommendation: Try to register with a different username
+    UserNotFoundException:
+      code: PPY_AUTH_ERROR_011
+      message: User not found
+      recommendation: Check the username and try again
+    ProductNotFoundException:
+      code: PPY_PRODUCT_ERROR_001
+      message: Product not found
+      recommendation: Try again with a different product id
+    CategoryNotFoundException:
+      code: PPY_CATEGORY_ERROR_001
+      message: Category not found
+      recommendation: Try again with a different category id
+    CategoryClientException:
+      code: PPY_CATEGORY_ERROR_002
+      message: Category client error
+      recommendation: Check the request and try again
+    RefreshTokenTooManyAttemptsException:
+      code: PPY_AUTH_ERROR_012
+      message: Too many refresh token attempts
+      recommendation: Try again later
+    LoginTooManyAttemptsException:
+      code: PPY_AUTH_ERROR_013
+      message: Too many login attempts
+      recommendation: Try again later
